@@ -2,9 +2,12 @@ import Game from "./Game.js";
 
 import CanvasRenderer from "./CanvasRenderer.js";
 import KeyListener from "./KeyListener.js";
+import Player from "./Player.js";
 
 export default class SpaceEscape extends Game {
   private canvas: HTMLCanvasElement;
+
+  private player: Player;
 
   private keyListener: KeyListener;
 
@@ -14,6 +17,7 @@ export default class SpaceEscape extends Game {
     this.canvas = canvas;
     this.canvas.height = window.innerHeight;
     this.canvas.width = window.innerWidth;
+    this.player = new Player(canvas.width, canvas.height);
     this.keyListener = new KeyListener();
   }
 
@@ -32,6 +36,7 @@ export default class SpaceEscape extends Game {
    * @returns true if the game should continue
    */
   public update(delta: number): boolean {
+    this.player.update(delta);
     return true;
   }
 
@@ -40,5 +45,6 @@ export default class SpaceEscape extends Game {
    */
   public render(): void {
     CanvasRenderer.clearCanvas(this.canvas);
+    this.player.render(this.canvas);
   }
 }
