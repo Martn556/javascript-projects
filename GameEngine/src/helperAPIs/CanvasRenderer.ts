@@ -65,6 +65,15 @@ export default class CanvasRenderer {
     ctx.drawImage(image, dx, dy);
   }
 
+  /**
+   * Draw and strach and image (usefull for hitboxes)
+   * @param canvas canvas
+   * @param image imgObject not the source
+   * @param dx origin x
+   * @param dy origin y
+   * @param dwidth width of the image
+   * @param dheight height of the image
+   */
   public static drawImageAndStrech(
     canvas: HTMLCanvasElement,
     image: HTMLImageElement,

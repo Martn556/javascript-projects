@@ -15,6 +15,8 @@ export default abstract class Sprite {
 
     protected spriteImg: HTMLImageElement;
 
+    protected costumes: HTMLImageElement[];
+
     protected physics: boolean;
 
     /**
@@ -32,6 +34,8 @@ export default abstract class Sprite {
         this.width = w;
         this.height = h;
         this.spriteImg = CanvasRenderer.loadNewImage(spriteImg);
+        this.costumes = [];
+        this.costumes.push(this.spriteImg);
         if (physics == undefined) {
             this.physics = false;
         } else {
