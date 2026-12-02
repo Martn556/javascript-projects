@@ -13,7 +13,7 @@ export default class Player extends CanvasItem {
 
   public constructor(maxX: number, maxY: number) {
     super();
-    this.posX = 20;
+    this.posX = 50;
     this.posY = 200;
     this.image = CanvasRenderer.loadNewImage("./assets/ship.png");
     this.speed = 0;
@@ -27,6 +27,7 @@ export default class Player extends CanvasItem {
    */
   public moveUp(): void {
     this.accelerateUp = true;
+    this.acceleration -= 0.03;
   }
 
   /**
@@ -34,17 +35,28 @@ export default class Player extends CanvasItem {
    */
   public moveDown(): void {
     this.accelerateDown = true;
+    this.acceleration += 0.03;
   }
 
-  // /**
-  //  * Collision
-  //  * @param item ScoreItem
-  //  */
-  // public isCollidingItem(item: ScoreItem): boolean {
-  //   return item.getPosX() >
-  // }
+  /**
+   * collision logic
+   * @param item ScoreItem
+   * @returns boolean
+   */
+  public isCollidingItem(item: ScoreItem): boolean {
+    return item.getPosX() > this.posX + this.getWidth();
+  }
 
+  /**
+   * update logic
+   * @param delta delta
+   */
   public override update(delta: number): void {
-
+    if (this.accelerateUp) {
+      this.posY += this.acceleration * delta;
+    }
+    if (this.accelerateDown) {
+      this.posY += this.acceleration * delta;
+    }
   }
 }

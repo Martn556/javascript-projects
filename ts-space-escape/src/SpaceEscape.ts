@@ -3,14 +3,22 @@ import Game from "./Game.js";
 import CanvasRenderer from "./CanvasRenderer.js";
 import KeyListener from "./KeyListener.js";
 import Player from "./Player.js";
+import ScoreItem from "./ScoreItem.js";
 
 export default class SpaceEscape extends Game {
   private canvas: HTMLCanvasElement;
 
   private player: Player;
 
+  private items: ScoreItem[];
+
   private keyListener: KeyListener;
 
+  private shieldsLeft: number;
+
+  private timeElapsed: number;
+
+  private timeToNextItem: number;
 
   public constructor(canvas: HTMLCanvasElement) {
     super();
@@ -18,7 +26,11 @@ export default class SpaceEscape extends Game {
     this.canvas.height = window.innerHeight;
     this.canvas.width = window.innerWidth;
     this.player = new Player(canvas.width, canvas.height);
+    this.items = [];
     this.keyListener = new KeyListener();
+    this.shieldsLeft = 20;
+    this.timeElapsed = 0;
+    this.timeToNextItem = 0;
   }
 
 
@@ -26,7 +38,12 @@ export default class SpaceEscape extends Game {
    * Process all input. Called from the GameLoop.
    */
   public processInput(): void {
-
+    if (this.keyListener.isKeyDown("ArrowDown")) {
+      this.player.moveDown();
+    }
+    if (this.keyListener.isKeyDown("ArrowUp")) {
+      this.player.moveUp();
+    }
   }
 
   /**
@@ -37,6 +54,7 @@ export default class SpaceEscape extends Game {
    */
   public update(delta: number): boolean {
     this.player.update(delta);
+    console.log(delta);
     return true;
   }
 
