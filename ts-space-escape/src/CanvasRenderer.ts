@@ -95,7 +95,7 @@ export default class CanvasRenderer {
     alignment: CanvasTextAlign = "center",
     fontFamily: string = "sans-serif",
     fontSize: number = 20,
-    color: string = "red",
+    color: string = "white",
   ): void {
     const ctx: CanvasRenderingContext2D = CanvasRenderer.getCanvasContext(canvas);
     ctx.font = `${fontSize}px ${fontFamily}`;

@@ -29,8 +29,8 @@ export default class SpaceEscape extends Game {
     this.items = [];
     this.keyListener = new KeyListener();
     this.shieldsLeft = 20;
-    this.timeElapsed = 0;
-    this.timeToNextItem = 0;
+    this.timeElapsed = 1500;
+    this.timeToNextItem = 1500;
   }
 
 
@@ -54,7 +54,7 @@ export default class SpaceEscape extends Game {
    */
   public update(delta: number): boolean {
     this.player.update(delta);
-    console.log(delta);
+    this.timeElapsed += delta;
     return true;
   }
 
@@ -64,5 +64,7 @@ export default class SpaceEscape extends Game {
   public render(): void {
     CanvasRenderer.clearCanvas(this.canvas);
     this.player.render(this.canvas);
+    CanvasRenderer.writeText(this.canvas, `Shields: ${this.shieldsLeft}`, 150, 70, "center", "sans-serif", 50);
+    CanvasRenderer.writeText(this.canvas, `Time: ${Math.floor(this.timeElapsed / 1000)}`, 110, 130, "center", "sans-serif", 50);
   }
 }
