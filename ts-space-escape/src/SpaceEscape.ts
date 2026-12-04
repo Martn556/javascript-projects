@@ -4,6 +4,7 @@ import CanvasRenderer from "./CanvasRenderer.js";
 import KeyListener from "./KeyListener.js";
 import Player from "./Player.js";
 import ScoreItem from "./ScoreItem.js";
+import Meteor from "./Meteor.js";
 
 export default class SpaceEscape extends Game {
   private canvas: HTMLCanvasElement;
@@ -55,6 +56,18 @@ export default class SpaceEscape extends Game {
   public update(delta: number): boolean {
     this.player.update(delta);
     this.timeElapsed += delta;
+    this.timeToNextItem -= delta;
+    if (this.timeToNextItem <= 0) {
+      this.items.push(new Meteor(this.canvas.width));
+    }
+    for (let i: number = 0; i < this.items.length; i++) {
+      this.items[i].update(delta);
+      if (this.items[i].getPosX() <= 0) {
+        this.items.splice(i, 1);
+        i -= 1;
+      }
+    }
+    console.log(this.items);
     return true;
   }
 
@@ -66,5 +79,8 @@ export default class SpaceEscape extends Game {
     this.player.render(this.canvas);
     CanvasRenderer.writeText(this.canvas, `Shields: ${this.shieldsLeft}`, 150, 70, "center", "sans-serif", 50);
     CanvasRenderer.writeText(this.canvas, `Time: ${Math.floor(this.timeElapsed / 1000)}`, 110, 130, "center", "sans-serif", 50);
+    for (let i: number = 0; i < this.items.length; i++) {
+      this.items[i].render(this.canvas);
+    }
   }
 }

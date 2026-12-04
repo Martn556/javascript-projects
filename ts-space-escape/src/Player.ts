@@ -11,6 +11,8 @@ export default class Player extends CanvasItem {
 
   private accelerateDown: boolean;
 
+  private maxY: number;
+
   public constructor(maxX: number, maxY: number) {
     super();
     this.posX = 50;
@@ -20,6 +22,7 @@ export default class Player extends CanvasItem {
     this.acceleration = 0;
     this.accelerateUp = false;
     this.accelerateDown = false;
+    this.maxY = maxY;
   }
 
   /**
@@ -57,6 +60,11 @@ export default class Player extends CanvasItem {
     }
     if (this.accelerateDown) {
       this.posY += this.acceleration * delta;
+    }
+    if (this.posY <= 0 - this.getHeight() / 2) {
+      this.posY = this.maxY - this.getHeight() / 2;
+    } else if (this.posY >= this.maxY - this.getHeight() / 2) {
+      this.posY = 0 - this.getHeight() / 2;
     }
   }
 }
