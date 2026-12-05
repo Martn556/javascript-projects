@@ -1,4 +1,5 @@
 import CanvasRenderer from "./CanvasRenderer.js";
+import ScoreItem from "./ScoreItem.js";
 
 export default abstract class CanvasItem {
   protected image: HTMLImageElement;
@@ -28,6 +29,19 @@ export default abstract class CanvasItem {
   public getHeight(): number {
     return this.image.height;
   }
+
+  /**
+   * Collision
+   * @param item Canvas item
+   * @returns Boolean
+   */
+  public isCollidingWithItem(item: ScoreItem): boolean {
+    return item.getPosX() + item.getWidth() > this.posX &&
+           item.getPosX() < this.posX + this.getWidth() &&
+           item.getPosY() + item.getHeight() > this.posY &&
+           item.getPosY() < this.posY + this.getHeight();
+  }
+
 
   /**
    * renders the sprite image based on posX posY

@@ -4,13 +4,28 @@ import CanvasRenderer from "./CanvasRenderer.js";
 import MouseListener from "./MouseListener.js";
 import ScoreItem from "./ScoreItem.js";
 import Kudzu from "./Kudzu.js";
+import Flower from "./Flower.js";
+import Player from "./Player.js";
+import ToggleButton from "./ToggleButton.js";
 
 export default class KudzuKrusher extends Game {
   private canvas: HTMLCanvasElement;
 
   private mouseListener: MouseListener;
 
+  private player: Player;
+
+  private toggleButton: ToggleButton;
+
+  private glideState: boolean;
+
   private scoreItems: ScoreItem[];
+
+  private timeToNextItem: number;
+
+  private currentScore: number;
+
+  private flowersLost: number;
 
   public constructor(canvas: HTMLCanvasElement) {
     super();
@@ -21,8 +36,16 @@ export default class KudzuKrusher extends Game {
     this.canvas.height = maxY;
     this.canvas.width = maxX;
     this.mouseListener = new MouseListener(this.canvas);
+    this.player = new Player(maxX, maxY);
+    this.toggleButton = new ToggleButton(maxX - 300, maxY - 300);
+    this.glideState = false;
     this.scoreItems = [];
-    this.scoreItems.push(new Kudzu(maxX, maxY));
+    for (let i: number = 0; i < 100; i++) {
+      this.scoreItems.push(new Flower(maxX, maxY));
+    }
+    this.timeToNextItem = 5000;
+    this.currentScore = 0;
+    this.flowersLost = 0;
   }
 
   /**
@@ -39,7 +62,19 @@ export default class KudzuKrusher extends Game {
    * @returns true if the game should continue
    */
   public update(delta: number): boolean {
-    this.scoreItems[0].update(delta);
+    this.timeToNextItem -= delta;
+    if (this.timeToNextItem <= 0) {
+      this.timeToNextItem = 500;
+      if (Math.random() > 0.6) {
+        this.scoreItems.push(new Kudzu(this.canvas.width, this.canvas.height));
+      } else {
+        this.scoreItems.push(new Flower(this.canvas.width, this.canvas.height));
+      }
+    }
+
+    for (let i: number = 0; i < this.scoreItems.length; i++) {
+      this.scoreItems[i].update(delta);
+    }
     return true;
   }
 
@@ -48,6 +83,8 @@ export default class KudzuKrusher extends Game {
    */
   public render(): void {
     CanvasRenderer.clearCanvas(this.canvas);
-    this.scoreItems[0].render(this.canvas);
+    for (let i: number = 0; i < this.scoreItems.length; i++) {
+      this.scoreItems[i].render(this.canvas);
+    }
   }
 }
