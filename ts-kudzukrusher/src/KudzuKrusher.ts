@@ -2,11 +2,15 @@ import Game from "./Game.js";
 
 import CanvasRenderer from "./CanvasRenderer.js";
 import MouseListener from "./MouseListener.js";
+import ScoreItem from "./ScoreItem.js";
+import Kudzu from "./Kudzu.js";
 
 export default class KudzuKrusher extends Game {
   private canvas: HTMLCanvasElement;
 
   private mouseListener: MouseListener;
+
+  private scoreItems: ScoreItem[];
 
   public constructor(canvas: HTMLCanvasElement) {
     super();
@@ -17,6 +21,8 @@ export default class KudzuKrusher extends Game {
     this.canvas.height = maxY;
     this.canvas.width = maxX;
     this.mouseListener = new MouseListener(this.canvas);
+    this.scoreItems = [];
+    this.scoreItems.push(new Kudzu(maxX, maxY));
   }
 
   /**
@@ -33,7 +39,7 @@ export default class KudzuKrusher extends Game {
    * @returns true if the game should continue
    */
   public update(delta: number): boolean {
-
+    this.scoreItems[0].update(delta);
     return true;
   }
 
@@ -42,6 +48,6 @@ export default class KudzuKrusher extends Game {
    */
   public render(): void {
     CanvasRenderer.clearCanvas(this.canvas);
-
+    this.scoreItems[0].render(this.canvas);
   }
 }
