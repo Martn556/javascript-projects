@@ -1,6 +1,6 @@
 import GameItem from "../canvasItems/GameItem.js";
 import Player from "../canvasItems/Player.js";
-import CanvasRenderer from "../CanvasRenderer.js";
+import ScoreItem from "../canvasItems/ScoreItem.js";
 import KeyListener from "../KeyListener.js";
 
 export default abstract class Level {
@@ -25,6 +25,7 @@ export default abstract class Level {
   public constructor(maxX: number, maxY: number, startScore: number) {
     this.player = new Player(maxY);
     this.gameItems = [];
+    this.gameItems.push(new ScoreItem(285));
     this.currentLane = 1;
     this.lanes = [];
     this.timeToNextItem = Math.random() * (600 - 300) + 300;
@@ -55,6 +56,11 @@ export default abstract class Level {
    * @param delta delta :p
    */
   public update(delta: number): void {
+    this.timeToNextItem -= delta;
+    if (this.timeToNextItem <= 0) {
+      this.timeToNextItem = Math.random() * (600 - 300) + 300;
+      this.gameItems.push(this.spawnNewItem());
+    }
     for (let i: number = 0; i < this.gameItems.length; i++) {
       this.gameItems[i].update(delta);
     }
@@ -67,6 +73,11 @@ export default abstract class Level {
   public render(canvas: HTMLCanvasElement): void {
     for (let i: number = 0; i < this.gameItems.length; i++) {
       this.gameItems[i].render(canvas);
+    }
+    if (this.gameItems.length > 0) {
+      while (this.gameItems[0].getPosY() > this.maxY) {
+        this.gameItems.shift();
+      }
     }
   }
 }

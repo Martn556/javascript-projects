@@ -7,10 +7,18 @@ export default class Level1 extends Level {
 
   public constructor(maxX: number, maxY: number) {
     super(maxX, maxY, 0);
+    this.lanes.push(160);
+    this.lanes.push(285);
+    this.lanes.push(410);
   }
 
+  /**
+   * Chosses and returns a new game item from all the options
+   * @returns GameItem
+   */
   public override spawnNewItem(): GameItem {
-    return new ScoreItem(210);
+    const rndLane: number = Math.floor(Math.random() * this.lanes.length);
+    return new ScoreItem(this.lanes[rndLane]);
   }
 
   /**
