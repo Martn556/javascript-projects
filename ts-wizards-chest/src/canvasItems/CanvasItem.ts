@@ -1,4 +1,4 @@
-import CanvasRenderer from "../CanvasRenderer";
+import CanvasRenderer from "../CanvasRenderer.js";
 
 export default abstract class CanvasItem {
   protected abstract image: HTMLImageElement;
