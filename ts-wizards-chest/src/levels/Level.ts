@@ -1,5 +1,6 @@
 import GameItem from "../canvasItems/GameItem.js";
 import Player from "../canvasItems/Player.js";
+import CanvasRenderer from "../CanvasRenderer.js";
 import KeyListener from "../KeyListener.js";
 
 export default abstract class Level {
@@ -49,7 +50,23 @@ export default abstract class Level {
 
   }
 
+  /**
+   * updates all the itmes of this level
+   * @param delta delta :p
+   */
   public update(delta: number): void {
+    for (let i: number = 0; i < this.gameItems.length; i++) {
+      this.gameItems[i].update(delta);
+    }
+  }
 
+  /**
+   * renders all the game items of this level
+   * @param canvas canvas :p
+   */
+  public render(canvas: HTMLCanvasElement): void {
+    for (let i: number = 0; i < this.gameItems.length; i++) {
+      this.gameItems[i].render(canvas);
+    }
   }
 }

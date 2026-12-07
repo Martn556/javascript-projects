@@ -2,11 +2,15 @@ import Game from "./Game.js";
 
 import CanvasRenderer from "./CanvasRenderer.js";
 import KeyListener from "./KeyListener.js";
+import Level from "./levels/Level.js";
+import Level1 from "./levels/Level1.js";
 
 export default class WizardsChest extends Game {
   private canvas: HTMLCanvasElement;
 
   private keyListener: KeyListener;
+
+  private currentLevel: Level;
 
   /**
    * Create a new instance of the game.
@@ -19,6 +23,7 @@ export default class WizardsChest extends Game {
     this.canvas.height = window.innerHeight;
     this.canvas.width = 600;
     this.keyListener = new KeyListener();
+    this.currentLevel = new Level1(canvas.width, canvas.height);
   }
 
   /**
@@ -34,7 +39,8 @@ export default class WizardsChest extends Game {
    * @param elapsed time elapsed from the GameLoop
    * @returns true if the game should continue
    */
-  public update(elapsed: number): boolean {
+  public update(delta: number): boolean {
+    this.currentLevel.update(delta);
     return true;
   }
 
@@ -43,5 +49,6 @@ export default class WizardsChest extends Game {
    */
   public render(): void {
     CanvasRenderer.clearCanvas(this.canvas);
+    this.currentLevel.render(this.canvas);
   }
 }
