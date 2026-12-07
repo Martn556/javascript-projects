@@ -30,7 +30,7 @@ export default class WizardsChest extends Game {
    * Process all input. Called from the GameLoop.
    */
   public processInput(): void {
-
+    this.currentLevel.processInput(this.keyListener);
   }
 
   /**

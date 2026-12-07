@@ -1,6 +1,5 @@
 import GameItem from "../canvasItems/GameItem.js";
 import Player from "../canvasItems/Player.js";
-import ScoreItem from "../canvasItems/ScoreItem.js";
 import KeyListener from "../KeyListener.js";
 
 export default abstract class Level {
@@ -25,7 +24,6 @@ export default abstract class Level {
   public constructor(maxX: number, maxY: number, startScore: number) {
     this.player = new Player(maxY);
     this.gameItems = [];
-    this.gameItems.push(new ScoreItem(285));
     this.currentLane = 1;
     this.lanes = [];
     this.timeToNextItem = Math.random() * (600 - 300) + 300;
@@ -47,8 +45,23 @@ export default abstract class Level {
 
   public abstract nextLevel(): Level | null;
 
+  /**
+   * processes all the inputs for the player
+   * @param keyListener keylistener :p
+   */
   public processInput(keyListener: KeyListener): void {
-
+    if (keyListener.keyPressed("ArrowRight")) {
+      if (this.currentLane < this.lanes.length - 1) {
+        this.currentLane += 1;
+      }
+      this.player.move(this.lanes[this.currentLane]);
+    }
+    if (keyListener.keyPressed("ArrowLeft")) {
+      if (this.currentLane > 0) {
+        this.currentLane -= 1;
+      }
+      this.player.move(this.lanes[this.currentLane]);
+    }
   }
 
   /**
@@ -79,5 +92,6 @@ export default abstract class Level {
         this.gameItems.shift();
       }
     }
+    this.player.render(canvas);
   }
 }

@@ -19,7 +19,7 @@ export default class Player extends CanvasItem {
     super();
     this.image = CanvasRenderer.loadNewImage("./assets/chestOpen.png");
     this.posX = 285;
-    this.posY = maxY;
+    this.posY = maxY * 70 / 100;
     this.imageClosed = CanvasRenderer.loadNewImage("./assets/chestClosed.png");
     this.imageOpen = CanvasRenderer.loadNewImage("./assets/chestOpen.png");
     this.chestOpen = false;
@@ -40,11 +40,18 @@ export default class Player extends CanvasItem {
     return this.chestOpen;
   }
 
+  /**
+   * moves the player to the parameter given
+   * @param newX number
+   */
   public move(newX: number): void {
-
+    this.posX = newX;
   }
 
   public isCollidingWithItem(item: GameItem): boolean {
-    return true;
+    return item.getPosX() + item.getWidth() > this.posX &&
+           item.getPosX() < this.posX + this.getWidth() &&
+           item.getPosY() + item.getHeight() > this.posY &&
+           item.getPosY() < this.posY + this.getHeight();
   }
 }
