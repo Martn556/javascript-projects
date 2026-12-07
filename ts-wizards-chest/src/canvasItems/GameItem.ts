@@ -14,6 +14,6 @@ export default abstract class GameItem extends CanvasItem {
    * @param delta delta :p
    */
   public update(delta: number): void {
-    this.posY += 0.2 * delta;
+    this.posY += this.speed * delta;
   }
 }

@@ -45,5 +45,6 @@ export default class ScoreItem extends GameItem {
 
     this.posX = posX;
     this.posY = 0 - this.getHeight();
+    this.speed = 0.2;
   }
 }
