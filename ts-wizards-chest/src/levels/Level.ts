@@ -1,5 +1,6 @@
 import GameItem from "../canvasItems/GameItem.js";
 import Player from "../canvasItems/Player.js";
+import KeyListener from "../KeyListener.js";
 
 export default abstract class Level {
   protected player: Player;
@@ -37,4 +38,18 @@ export default abstract class Level {
   }
 
   protected abstract spawnNewItem(): GameItem;
+
+  protected shouldRemoveItemOnCollision(item: GameItem): boolean {
+    return true;
+  }
+
+  public abstract nextLevel(): Level | null;
+
+  public processInput(keyListener: KeyListener): void {
+
+  }
+
+  public update(delta: number): void {
+
+  }
 }
