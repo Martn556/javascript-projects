@@ -52,7 +52,10 @@ export default class KudzuKrusher extends Game {
    * Process all input. Called from the GameLoop.
    */
   public processInput(): void {
-
+    if (this.mouseListener.isButtonDown(0)) {
+      console.log("yes");
+      console.log(this.mouseListener.getMousePosition().x);
+    }
   }
 
   /**
