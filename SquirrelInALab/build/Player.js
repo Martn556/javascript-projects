@@ -1,75 +1,61 @@
 import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import Sprite from "./helperAPIs/Sprite.js";
 export default class Player extends Sprite {
-    speed;
-    velocityY;
-    isJumping;
-    gravity;
     movingRight;
     movingLeft;
-    jumping;
-    constructor(x, y, w, h) {
-        super("./assets/squirrel.png");
+    onFloor;
+    constructor(x, y, width, height) {
+        super("./assets/squirrelph.png");
         this.posX = x;
         this.posY = y;
-        this.width = w;
-        this.height = h;
-        this.speed = 2;
-        this.velocityY = 0;
-        this.isJumping = false;
-        this.gravity = 0.001;
-        this.movingLeft = false;
+        this.width = width;
+        this.height = height;
         this.movingRight = false;
-        this.jumping = false;
-    }
-    moveLeft() {
-        this.movingLeft = true;
+        this.movingLeft = false;
+        this.onFloor = false;
     }
     moveRight() {
         this.movingRight = true;
     }
-    jump() {
-        if (!this.jumping) {
-            this.jumping = true;
-        }
+    moveLeft() {
+        this.movingLeft = true;
     }
     update(delta) {
         if (this.movingLeft) {
-            this.posX -= this.speed * delta;
-            this.movingLeft = false;
+            this.posX -= 0.2 * delta;
         }
         if (this.movingRight) {
-            this.posX += this.speed * delta;
-            this.movingRight = false;
+            this.posX += 0.2 * delta;
         }
-        if (this.posX + this.getWidth() > window.innerWidth) {
-            this.posX = window.innerWidth - this.getWidth();
+        if (!this.onFloor) {
+            this.posY += 0.1 * delta;
         }
-        if (this.posX < 0) {
-            this.posX = 0;
-        }
-        if (this.jumping && !this.isJumping) {
-            this.velocityY = -0.5;
-            this.isJumping = true;
-            this.jumping = false;
-        }
-        if (this.isJumping) {
-            this.posY += this.velocityY * delta;
-            this.velocityY += this.gravity * delta;
-        }
+        this.movingLeft = false;
+        this.movingRight = false;
     }
-    checkButtonCollision(buttonX) {
-        return (!this.isJumping &&
-            this.posX < buttonX + 60 &&
-            this.posX + this.width > buttonX);
-    }
-    isCollidingWithSprite(sprite) {
+    isColliding(sprite) {
         return sprite.getPosX() + sprite.getWidth() > this.posX &&
             sprite.getPosX() < this.posX + this.width &&
             sprite.getPosY() + sprite.getHeight() > this.posY &&
             sprite.getPosY() < this.posY + this.width;
     }
-    shimmy(sprite) {
+    shimmyRight(sprite) {
+        while (this.posX < sprite.getPosX() + sprite.getWidth()) {
+            this.posX += 1;
+        }
+        this.posX = Math.floor(this.posX);
+        this.posY = Math.floor(this.posY);
+        console.log(sprite);
+        console.log(sprite.getWidth());
+        console.log(sprite.getPosX());
+    }
+    grounded(sprite) {
+        while (this.posX + this.height > sprite.getPosX()) {
+            this.posY -= 1;
+        }
+    }
+    floating() {
+        this.onFloor = false;
     }
     render(canvas) {
         CanvasRenderer.drawStretchImg(canvas, this.costumes[this.costumeNum], this.posX, this.posY, this.width, this.height);

@@ -63,7 +63,7 @@ export default abstract class Sprite {
     }
 
     public getPosX(): number {
-        return this.posY;
+        return this.posX;
     }
 
     /**

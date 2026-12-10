@@ -29,13 +29,20 @@ export default abstract class Level {
     public processInput(keyListener: KeyListener): void {
         if (keyListener.isKeyDown("ArrowLeft")) {
             this.player.moveLeft();
+            console.log(this.levelGeometry);
+            
+            for (let i: number = 0; i < this.levelGeometry.length; i++) {
+                if (this.player.isColliding(this.levelGeometry[i])) {
+                    this.player.shimmyRight(this.levelGeometry[i]);
+                }
+            }
         }
         if (keyListener.isKeyDown("ArrowRight")) {
             this.player.moveRight();
         }
-        if (keyListener.keyPressed("ArrowUp")) {
-            this.player.jump();
-        }
+        // if (keyListener.keyPressed("ArrowUp")) {
+        //     this.player.jump();
+        // }
     }
 
     /**
@@ -48,8 +55,8 @@ export default abstract class Level {
             this.levelGeometry[i].update(delta);
         }
         for (let i: number = 0; i < this.levelGeometry.length; i++) {
-            if (this.player.isCollidingWithSprite(this.levelGeometry[i])) {
-                console.log("ran");
+            if (this.player.isColliding(this.levelGeometry[i])) {
+                this.player.grounded(this.levelGeometry[i]);
             }
         }
     }

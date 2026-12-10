@@ -37,7 +37,7 @@ export default class Sprite {
         return this.posY;
     }
     getPosX() {
-        return this.posY;
+        return this.posX;
     }
     render(canvas) {
         CanvasRenderer.drawImage(canvas, this.costumes[this.costumeNum], this.posX, this.posY);
