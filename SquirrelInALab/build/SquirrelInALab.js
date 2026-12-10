@@ -1,7 +1,7 @@
 import Game from "./helperAPIs/Game.js";
 import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import KeyListener from "./helperAPIs/KeyListener.js";
-import Level2 from "./levels/Level2.js";
+import LevelTemplate from "./levels/LevelTemplate.js";
 export default class SquirrelInALab extends Game {
     canvas;
     keyListener;
@@ -12,7 +12,7 @@ export default class SquirrelInALab extends Game {
         this.canvas.height = window.innerHeight;
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.currentLevel = new Level2();
+        this.currentLevel = new LevelTemplate();
     }
     processInput() {
         this.currentLevel.processInput(this.keyListener);

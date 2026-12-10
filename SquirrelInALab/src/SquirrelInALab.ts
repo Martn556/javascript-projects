@@ -3,9 +3,6 @@ import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import KeyListener from "./helperAPIs/KeyListener.js";
 import Level from "./levels/Level.js";
 import LevelTemplate from "./levels/LevelTemplate.js";
-import Level2 from "./levels/Level2.js";
-
-
 
 export default class SquirrelInALab extends Game {
     private canvas: HTMLCanvasElement;
@@ -20,7 +17,7 @@ export default class SquirrelInALab extends Game {
         this.canvas.height = window.innerHeight; // TODO: change the window size
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.currentLevel = new Level2();
+        this.currentLevel = new LevelTemplate();
     }
 
     /**
