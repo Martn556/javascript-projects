@@ -1,37 +1,29 @@
-import Game from "./helperAPIs/Game.js";
-import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
-import KeyListener from "./helperAPIs/KeyListener.js";
-import Player from "./Player.js";
-import Test from "./Test.js";
+import CanvasRenderer from "./helperClasses/CanvasRenderer.js";
+import Game from "./helperClasses/Game.js";
+import KeyListener from "./helperClasses/KeyListener.js";
+import Level1 from "./levels/Level1.js";
 export default class GameEngine extends Game {
     canvas;
-    player;
     keyListener;
-    test;
+    currentLevel;
     constructor(canvas) {
         super();
         this.canvas = canvas;
         this.canvas.height = window.innerHeight;
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.player = new Player(0, 0, 0, 0, "./assets/hitbox.png", false);
-        this.test = new Test(0, 0, 1000, 100, "./assets/ship.png", false);
+        this.currentLevel = new Level1();
     }
     processInput() {
-        if (this.keyListener.isKeyDown("ArrowLeft")) {
-            this.player.moveLeft();
-        }
-        if (this.keyListener.isKeyDown("ArrowRight")) {
-            this.player.moveRight();
-        }
+        this.currentLevel.processInput(this.keyListener);
     }
     update(delta) {
-        this.test.update(delta);
+        this.currentLevel.update(delta);
         return true;
     }
     render() {
         CanvasRenderer.clearCanvas(this.canvas);
-        this.test.render(this.canvas);
+        this.currentLevel.render(this.canvas);
     }
 }
 //# sourceMappingURL=GameEngine.js.map

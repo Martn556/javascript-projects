@@ -1,4 +1,4 @@
-import Sprite from "../helperClasses/Sprite";
+import Sprite from "../helperClasses/Sprite.js";
 
 export default class Ball extends Sprite {
     public constructor() {

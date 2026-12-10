@@ -1,5 +1,5 @@
-import KeyListener from "../helperClasses/KeyListener";
-import Sprite from "../helperClasses/Sprite";
+import KeyListener from "../helperClasses/KeyListener.js";
+import Sprite from "../helperClasses/Sprite.js";
 
 export default abstract class Level {
     protected sprites: Sprite[];
@@ -8,7 +8,9 @@ export default abstract class Level {
         this.sprites = [];
     }
 
-    public abstract processInput(keyListener: KeyListener): void;
+    public processInput(keyListener: KeyListener): void {
+
+    }
 
     /**
      * updates the screen

@@ -25,14 +25,8 @@ export default class Player extends Sprite {
 
     private jumping: boolean;
 
-    public constructor(
-        x: number,
-        y: number,
-        w: number,
-        h: number,
-        spriteImg: string,
-    ) {
-        super(x, y, w, h, spriteImg);
+    public constructor() {
+        super("./assets/ship.png");
         this.speed = 2;
         this.velocityY = 0;
         this.isJumping = false;

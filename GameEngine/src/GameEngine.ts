@@ -1,14 +1,15 @@
-import Game from "./helperClasses/Game.js";
 import CanvasRenderer from "./helperClasses/CanvasRenderer.js";
+import Game from "./helperClasses/Game.js";
 import KeyListener from "./helperClasses/KeyListener.js";
-import Player from "./Player.js";
+import Level from "./levels/Level.js";
+import Level1 from "./levels/Level1.js";
 
 export default class GameEngine extends Game {
     private canvas: HTMLCanvasElement;
 
-    private player: Player;
-
     private keyListener: KeyListener;
+
+    private currentLevel: Level;
 
     public constructor(canvas: HTMLCanvasElement) {
         super();
@@ -16,19 +17,14 @@ export default class GameEngine extends Game {
         this.canvas.height = window.innerHeight; // TODO: change the window size
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.player = new Player(0, 0, 0, 0, "./assets/hitbox.png");
+        this.currentLevel = new Level1();
     }
 
     /**
      * Process all input. Called from the GameLoop.
      */
     public processInput(): void {
-        if (this.keyListener.isKeyDown("ArrowLeft")) {
-            this.player.moveLeft();
-        }
-        if (this.keyListener.isKeyDown("ArrowRight")) {
-            this.player.moveRight();
-        }
+        this.currentLevel.processInput(this.keyListener);
     }
 
     /**
@@ -38,9 +34,9 @@ export default class GameEngine extends Game {
      * @returns true if the game should continue
      */
     public update(delta: number): boolean {
-    // this.player.update(delta);
-    return true;
-}
+        this.currentLevel.update(delta);
+        return true;
+    }
 
 
     /**
@@ -49,6 +45,6 @@ export default class GameEngine extends Game {
     public render(): void {
         // Clear the canvas
         CanvasRenderer.clearCanvas(this.canvas); //Dont remove this
-        // this.player.render(this.canvas);
+        this.currentLevel.render(this.canvas);
     }
 }
