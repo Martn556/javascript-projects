@@ -1,9 +1,7 @@
-import Game from "./helperAPIs/Game.js";
-import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
-
-import KeyListener from "./helperAPIs/KeyListener.js";
+import Game from "./helperClasses/Game.js";
+import CanvasRenderer from "./helperClasses/CanvasRenderer.js";
+import KeyListener from "./helperClasses/KeyListener.js";
 import Player from "./Player.js";
-import Test from "./Test.js";
 
 export default class GameEngine extends Game {
     private canvas: HTMLCanvasElement;
@@ -12,16 +10,13 @@ export default class GameEngine extends Game {
 
     private keyListener: KeyListener;
 
-    private test: Test;
-
     public constructor(canvas: HTMLCanvasElement) {
         super();
         this.canvas = canvas;
         this.canvas.height = window.innerHeight; // TODO: change the window size
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.player = new Player(0, 0, 0, 0, "./assets/hitbox.png", false);
-        this.test = new Test(0, 0, 1000, 100, "./assets/hitbox.png", false);
+        this.player = new Player(0, 0, 0, 0, "./assets/hitbox.png");
     }
 
     /**
@@ -44,7 +39,6 @@ export default class GameEngine extends Game {
      */
     public update(delta: number): boolean {
     // this.player.update(delta);
-    this.test.update(delta);
     return true;
 }
 
@@ -56,6 +50,5 @@ export default class GameEngine extends Game {
         // Clear the canvas
         CanvasRenderer.clearCanvas(this.canvas); //Dont remove this
         // this.player.render(this.canvas);
-        this.test.render(this.canvas);
     }
 }

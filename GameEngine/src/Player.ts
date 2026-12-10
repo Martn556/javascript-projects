@@ -1,5 +1,5 @@
 
-import Sprite from "./helperAPIs/Sprite.js";
+import Sprite from "./helperClasses/Sprite.js";
 
 export default class Player extends Sprite {
     private speed: number;
@@ -31,9 +31,8 @@ export default class Player extends Sprite {
         w: number,
         h: number,
         spriteImg: string,
-        physics: boolean
     ) {
-        super(x, y, w, h, spriteImg, physics);
+        super(x, y, w, h, spriteImg);
         this.speed = 2;
         this.velocityY = 0;
         this.isJumping = false;

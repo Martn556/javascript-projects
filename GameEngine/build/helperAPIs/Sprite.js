@@ -5,6 +5,7 @@ export default class Sprite {
     width;
     height;
     spriteImg;
+    costumes;
     physics;
     constructor(x, y, w, h, spriteImg, physics) {
         this.posX = x;
@@ -12,6 +13,8 @@ export default class Sprite {
         this.width = w;
         this.height = h;
         this.spriteImg = CanvasRenderer.loadNewImage(spriteImg);
+        this.costumes = [];
+        this.costumes.push(this.spriteImg);
         if (physics == undefined) {
             this.physics = false;
         }
