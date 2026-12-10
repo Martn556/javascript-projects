@@ -1,37 +1,29 @@
 import Game from "./helperAPIs/Game.js";
 import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import KeyListener from "./helperAPIs/KeyListener.js";
-import Player from "./Player.js";
+import Level2 from "./levels/Level2.js";
 export default class SquirrelInALab extends Game {
     canvas;
-    player;
     keyListener;
-    hitboxes;
+    currentLevel;
     constructor(canvas) {
         super();
         this.canvas = canvas;
         this.canvas.height = window.innerHeight;
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.player = new Player(250, 350, 1500, 150, CanvasRenderer.loadNewImage("./assets/hitbox.png"), false);
-        this.hitboxes = [];
+        this.currentLevel = new Level2();
     }
     processInput() {
-        if (this.keyListener.isKeyDown("ArrowLeft")) {
-            this.player.moveLeft();
-        }
-        if (this.keyListener.isKeyDown("ArrowRight")) {
-            this.player.moveRight();
-        }
+        this.currentLevel.processInput(this.keyListener);
     }
     update(delta) {
-        this.player.update(delta);
+        this.currentLevel.update(delta);
         return true;
     }
     render() {
         CanvasRenderer.clearCanvas(this.canvas);
-        this.player.render(this.canvas);
-        console.log(this.player);
+        this.currentLevel.render(this.canvas);
     }
 }
 //# sourceMappingURL=SquirrelInALab.js.map

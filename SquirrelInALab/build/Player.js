@@ -1,19 +1,22 @@
+import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import Sprite from "./helperAPIs/Sprite.js";
 export default class Player extends Sprite {
     speed;
     velocityY;
     isJumping;
-    groundY;
     gravity;
     movingRight;
     movingLeft;
     jumping;
-    constructor(x, y, w, h, spriteImg, physics) {
-        super(x, y, w, h, spriteImg, physics);
+    constructor(x, y, w, h) {
+        super("./assets/squirrel.png");
+        this.posX = x;
+        this.posY = y;
+        this.width = w;
+        this.height = h;
         this.speed = 2;
         this.velocityY = 0;
         this.isJumping = false;
-        this.groundY = 350;
         this.gravity = 0.001;
         this.movingLeft = false;
         this.movingRight = false;
@@ -22,32 +25,12 @@ export default class Player extends Sprite {
     moveLeft() {
         this.movingLeft = true;
     }
-    stopMovingLeft() {
-        this.movingLeft = false;
-    }
     moveRight() {
         this.movingRight = true;
     }
-    stopMovingRight() {
-        this.movingRight = false;
-    }
     jump() {
-        this.jumping = true;
-    }
-    updateJump(delta) {
-        if (this.jumping && !this.isJumping) {
-            this.velocityY = -0.6;
-            this.isJumping = true;
-            this.jumping = false;
-        }
-        if (this.isJumping) {
-            this.posY += this.velocityY * delta;
-            this.velocityY += this.gravity * delta;
-        }
-        if (this.posY >= this.groundY) {
-            this.posY = this.groundY;
-            this.velocityY = 0;
-            this.isJumping = false;
+        if (!this.jumping) {
+            this.jumping = true;
         }
     }
     update(delta) {
@@ -59,7 +42,37 @@ export default class Player extends Sprite {
             this.posX += this.speed * delta;
             this.movingRight = false;
         }
-        this.updateJump(delta);
+        if (this.posX + this.getWidth() > window.innerWidth) {
+            this.posX = window.innerWidth - this.getWidth();
+        }
+        if (this.posX < 0) {
+            this.posX = 0;
+        }
+        if (this.jumping && !this.isJumping) {
+            this.velocityY = -0.5;
+            this.isJumping = true;
+            this.jumping = false;
+        }
+        if (this.isJumping) {
+            this.posY += this.velocityY * delta;
+            this.velocityY += this.gravity * delta;
+        }
+    }
+    checkButtonCollision(buttonX) {
+        return (!this.isJumping &&
+            this.posX < buttonX + 60 &&
+            this.posX + this.width > buttonX);
+    }
+    isCollidingWithSprite(sprite) {
+        return sprite.getPosX() + sprite.getWidth() > this.posX &&
+            sprite.getPosX() < this.posX + this.width &&
+            sprite.getPosY() + sprite.getHeight() > this.posY &&
+            sprite.getPosY() < this.posY + this.width;
+    }
+    shimmy(sprite) {
+    }
+    render(canvas) {
+        CanvasRenderer.drawStretchImg(canvas, this.costumes[this.costumeNum], this.posX, this.posY, this.width, this.height);
     }
 }
 //# sourceMappingURL=Player.js.map

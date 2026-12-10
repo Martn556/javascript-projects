@@ -18,9 +18,13 @@ export default class CanvasRenderer {
         img.src = source;
         return img;
     }
-    static drawImage(canvas, image, dx, dy, dwidth, dheight) {
+    static drawImage(canvas, image, dx, dy) {
         const ctx = CanvasRenderer.getCanvasContext(canvas);
-        ctx.drawImage(image, dx, dy, dwidth, dheight);
+        ctx.drawImage(image, dx, dy);
+    }
+    static drawStretchImg(canvas, image, dx, dy, dWidth, dHeight) {
+        const ctx = CanvasRenderer.getCanvasContext(canvas);
+        ctx.drawImage(image, dx, dy, dWidth, dHeight);
     }
     static clearCanvas(canvas) {
         const ctx = CanvasRenderer.getCanvasContext(canvas);

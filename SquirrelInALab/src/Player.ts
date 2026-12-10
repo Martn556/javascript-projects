@@ -1,4 +1,4 @@
-
+import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import Sprite from "./helperAPIs/Sprite.js";
 
 export default class Player extends Sprite {
@@ -9,9 +9,6 @@ export default class Player extends Sprite {
 
 
     private isJumping: boolean;
-
-
-    private groundY: number;
 
 
     private gravity: number;
@@ -30,14 +27,19 @@ export default class Player extends Sprite {
         y: number,
         w: number,
         h: number,
-        spriteImg: HTMLImageElement,
-        physics: boolean
     ) {
-        super(x, y, w, h, spriteImg, physics);
+        super("./assets/squirrel.png");
+
+        this.posX = x;
+        this.posY = y;
+        
+        this.width = w;
+        this.height = h;
+
+
         this.speed = 2;
         this.velocityY = 0;
         this.isJumping = false;
-        this.groundY = 350;
         this.gravity = 0.001;
         this.movingLeft = false;
         this.movingRight = false;
@@ -52,13 +54,6 @@ export default class Player extends Sprite {
     }
 
     /**
-     * stop left
-     */
-    public stopMovingLeft(): void {
-        this.movingLeft = false;
-    }
-
-    /**
      * go right
      */
     public moveRight(): void {
@@ -66,25 +61,36 @@ export default class Player extends Sprite {
     }
 
     /**
-     * stop right
-     */
-    public stopMovingRight(): void {
-        this.movingRight = false;
-    }
-
-    /**
      * wehhh jump
      */
     public jump(): void {
-        this.jumping = true;
+        if (!this.jumping) {
+            this.jumping = true;
+        }
     }
 
     /**
-     * idk fix this later or smth
+     * overridden update from sprite
      */
-    public updateJump(delta: number): void {
+    public override update(delta: number): void {
+        if (this.movingLeft) {
+            this.posX -= this.speed * delta;
+            this.movingLeft = false;
+        }
+
+        if (this.movingRight) {
+            this.posX += this.speed * delta;
+            this.movingRight = false;
+        }
+
+        if (this.posX + this.getWidth() > window.innerWidth) {
+            this.posX = window.innerWidth - this.getWidth();
+        }
+        if (this.posX < 0) {
+            this.posX = 0;
+        }
         if (this.jumping && !this.isJumping) {
-            this.velocityY = -0.6;
+            this.velocityY = -0.5;
             this.isJumping = true;
             this.jumping = false;
         }
@@ -93,28 +99,43 @@ export default class Player extends Sprite {
             this.posY += this.velocityY * delta;
             this.velocityY += this.gravity * delta;
         }
-
-        if (this.posY >= this.groundY) {
-            this.posY = this.groundY;
-            this.velocityY = 0;
-            this.isJumping = false;
-        }
     }
 
     /**
-     * overridden update from sprite
+     * im guessing this checks button collision?
+     * @param buttonX buttonx
+     * @returns boolean
      */
-    public override update(delta: number): void {
-    if (this.movingLeft) {
-        this.posX -= this.speed * delta;
-        this.movingLeft = false;
+    public checkButtonCollision(buttonX: number): boolean {
+        return (
+            !this.isJumping &&
+            this.posX < buttonX + 60 &&
+            this.posX + this.width > buttonX
+        );
     }
 
-    if (this.movingRight) {
-        this.posX += this.speed * delta;
-        this.movingRight = false;
+    /**
+     * collision
+     * @param sprite level
+     * @returns boolean
+     */
+    public isCollidingWithSprite(sprite: Sprite): boolean {
+            return sprite.getPosX() + sprite.getWidth() > this.posX &&
+                   sprite.getPosX() < this.posX + this.width &&
+                   sprite.getPosY() + sprite.getHeight() > this.posY &&
+                   sprite.getPosY() < this.posY + this.width;
     }
 
-    this.updateJump(delta);
-}
+    public shimmy(sprite: Sprite): void {
+        // while (sprite.getPosX() + sprite.getWidth() > this.posX) {
+        //     this.posX -= 1;
+        // }
+        // while (sprite.getPosX() < this.posX + this.width) {
+        //     this.posX += 1;
+        // }
+    }
+
+    public override render(canvas: HTMLCanvasElement): void {
+    CanvasRenderer.drawStretchImg(canvas, this.costumes[this.costumeNum], this.posX, this.posY, this.width, this.height);
+    }
 }

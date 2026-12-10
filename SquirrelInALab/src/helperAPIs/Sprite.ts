@@ -11,28 +11,22 @@ export default abstract class Sprite {
 
     protected spriteImg: HTMLImageElement;
 
-    protected physics: boolean;
+    protected costumes: HTMLImageElement[];
+
+    protected costumeNum: number;
 
     /**
-     * Sprite class
-     * @param x Starting position X of your Sprite
-     * @param y Starting position Y of your Sprite
-     * @param w Width of your sprite
-     * @param h Height of your sprite
-     * @param spriteImg the image that will be displayed for this sprite (example: CanvasRenderer.loadNewImage("./assets/playerph.svg"))
-     * @param [physics=false] By default physics are set to false, set this to true if you want your object to be affected by gravity
+     * Default values for sprite
      */
-    public constructor(x: number, y: number, w: number, h: number, spriteImg: HTMLImageElement, physics?: boolean) {
-        this.posX = x;
-        this.posY = y;
-        this.width = w;
-        this.height = h;
-        this.spriteImg = spriteImg;
-        if (physics == undefined) {
-            this.physics = false;
-        } else {
-            this.physics = physics;
-        }
+    public constructor(imgSRC: string) {
+        this.spriteImg = CanvasRenderer.loadNewImage(imgSRC);
+        this.posX = 0;
+        this.posY = 0;
+        this.width = 0;
+        this.height = 0;
+        this.costumes = [];
+        this.costumes.push(this.spriteImg);
+        this.costumeNum = 0;
     }
 
     /**
@@ -40,12 +34,43 @@ export default abstract class Sprite {
      * @param delta Delta time in between frames
      */
     public abstract update(delta: number): void;
+    /**
+     * shows the number of the costume
+     * @param costumeNum is a number
+     */
+    public changeCostume(costumeNum: number): void {
+        if (costumeNum > this.costumes.length) {
+            throw new Error("costumeNum out of bounds");
+        }
+        this.costumeNum = costumeNum;
+    }
+
+    public getWidth(): number {
+        return this.width;
+    }
+
+    public getHeight(): number {
+        return this.height;
+    }
+
+    public setSpriteImg(image: HTMLImageElement): void {
+        this.spriteImg = image;
+        this.costumes.push(image);
+    }
+
+    public getPosY(): number {
+        return this.posY;
+    }
+
+    public getPosX(): number {
+        return this.posY;
+    }
 
     /**
      * Renders the sprite image at its current position
      * @param canvas Canvas :p (HTMLCanvasElement)
      */
     public render(canvas: HTMLCanvasElement): void {
-        CanvasRenderer.drawImage(canvas, this.spriteImg, this.posX, this.posY, this.width, this.height);
+        CanvasRenderer.drawImage(canvas, this.costumes[this.costumeNum], this.posX, this.posY);
     }
 }

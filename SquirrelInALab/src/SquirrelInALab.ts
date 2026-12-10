@@ -1,20 +1,18 @@
 import Game from "./helperAPIs/Game.js";
-
 import CanvasRenderer from "./helperAPIs/CanvasRenderer.js";
 import KeyListener from "./helperAPIs/KeyListener.js";
-import Player from "./Player.js";
-import Sprite from "./helperAPIs/Sprite.js";
-// import Hitbox from "./helperAPIs/Hitbox.js";
+import Level from "./levels/Level.js";
+import LevelTemplate from "./levels/LevelTemplate.js";
+import Level2 from "./levels/Level2.js";
+
+
 
 export default class SquirrelInALab extends Game {
     private canvas: HTMLCanvasElement;
 
-    private player: Player;
-
     private keyListener: KeyListener;
 
-    private hitboxes: Sprite[];
-
+    private currentLevel: Level;
 
     public constructor(canvas: HTMLCanvasElement) {
         super();
@@ -22,21 +20,14 @@ export default class SquirrelInALab extends Game {
         this.canvas.height = window.innerHeight; // TODO: change the window size
         this.canvas.width = window.innerWidth;
         this.keyListener = new KeyListener();
-        this.player = new Player(0, 350, 1500, 150, CanvasRenderer.loadNewImage("./assets/hitbox.png"), false);
-        this.hitboxes = [];
-        // this.hitboxes.push(new Hitbox(0, 250, canvas.width, canvas.height, CanvasRenderer.loadNewImage("./assets/hitbox.png"), false));
+        this.currentLevel = new Level2();
     }
 
     /**
      * Process all input. Called from the GameLoop.
      */
     public processInput(): void {
-        if (this.keyListener.isKeyDown("ArrowLeft")) {
-            this.player.moveLeft();
-        }
-        if (this.keyListener.isKeyDown("ArrowRight")) {
-            this.player.moveRight();
-        }
+        this.currentLevel.processInput(this.keyListener);
     }
 
     /**
@@ -46,9 +37,9 @@ export default class SquirrelInALab extends Game {
      * @returns true if the game should continue
      */
     public update(delta: number): boolean {
-    this.player.update(delta);
-    return true;
-}
+       this.currentLevel.update(delta);
+       return true;
+    }
 
 
     /**
@@ -57,9 +48,6 @@ export default class SquirrelInALab extends Game {
     public render(): void {
         // Clear the canvas
         CanvasRenderer.clearCanvas(this.canvas); //Dont remove this
-        this.player.render(this.canvas);
-        console.log(this.player);
-        
-        // this.hitboxes[0].render(this.canvas);
+        this.currentLevel.render(this.canvas);
     }
 }

@@ -8,7 +8,7 @@ Since cats can be just as attention seeking and high maintenance as Tamagotchis,
 
 ## Pragmatical Cats
 
-You must build a procedural implementation of the Catagotchi.
+You must build a procedural implementation of the Catagotchi!!!
 
 In `src/app.ts` you will find a couple of functions already built. The most important function is the `gameTick()` function that will be called every 1.5 seconds.
 
