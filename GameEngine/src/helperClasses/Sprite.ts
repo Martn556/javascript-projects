@@ -22,7 +22,7 @@ export default abstract class Sprite {
      * @param spriteImg The path that the sprite will use to render its image !Everything starts from index example: "./assets/hitbox.png"
      * @param [physics=false] By default physics are set to false, set this to true if you want your object to be affected by gravity
      */
-    public constructor(x: number, y: number, w: number, h: number, spriteImg: string) {
+    public constructor(spriteImg: string) {
         this.posX = 0;
         this.posY = 0;
         this.width = 10;
