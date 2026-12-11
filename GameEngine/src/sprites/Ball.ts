@@ -1,10 +1,13 @@
 import Sprite from "../helperClasses/Sprite.js";
 
 export default class Ball extends Sprite {
-    public constructor() {
+    private radius: number;
+
+    public constructor(radius: number) {
         super("./assets/ball.png");
         this.posX = 200;
         this.posY = 200;
+        this.radius = radius;
     }
 
     /**

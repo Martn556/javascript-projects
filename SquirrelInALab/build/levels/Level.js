@@ -13,7 +13,6 @@ export default class Level {
     processInput(keyListener) {
         if (keyListener.isKeyDown("ArrowLeft")) {
             this.player.moveLeft();
-            console.log(this.levelGeometry);
             for (let i = 0; i < this.levelGeometry.length; i++) {
                 if (this.player.isColliding(this.levelGeometry[i])) {
                     this.player.shimmyRight(this.levelGeometry[i]);
@@ -22,6 +21,11 @@ export default class Level {
         }
         if (keyListener.isKeyDown("ArrowRight")) {
             this.player.moveRight();
+            for (let i = 0; i < this.levelGeometry.length; i++) {
+                if (this.player.isColliding(this.levelGeometry[i])) {
+                    this.player.shimmyLeft(this.levelGeometry[i]);
+                }
+            }
         }
     }
     update(delta) {
@@ -31,6 +35,7 @@ export default class Level {
         }
         for (let i = 0; i < this.levelGeometry.length; i++) {
             if (this.player.isColliding(this.levelGeometry[i])) {
+                this.player.grounded(this.levelGeometry[i]);
             }
         }
     }

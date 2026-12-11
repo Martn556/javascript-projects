@@ -74,21 +74,27 @@ export default class Player extends Sprite {
             this.posX += 1;
         }
         this.posX = Math.floor(this.posX);
-        this.posY = Math.floor(this.posY);
-        console.log(sprite);
-        console.log(sprite.getWidth());
-        console.log(sprite.getPosX());
+    }
+
+    /**
+     * shimmy shimmia shimya shimiyo
+     * @param sprite sprite :P
+     */
+    public shimmyLeft(sprite: Sprite): void {
+        while (this.posX + this.width > sprite.getPosX()) {
+            this.posX -= 1;
+        }
+        this.posX = Math.floor(this.posX);
     }
 
 
     public grounded(sprite: Sprite): void {
-        while (this.posX + this.height > sprite.getPosX()) {
-            this.posY -= 1;
-        }
-    }
-
-    public floating(): void {
-        this.onFloor = false;
+        // if (this.posY + this.height > sprite.getPosY() + 10) {
+            // while (this.posY + this.height > sprite.getPosY()) {
+            //     this.posY -= 1;
+            // }
+            // this.posY = Math.floor(this.posY);
+        // }
     }
 
     /**

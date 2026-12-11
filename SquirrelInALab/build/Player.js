@@ -44,18 +44,14 @@ export default class Player extends Sprite {
             this.posX += 1;
         }
         this.posX = Math.floor(this.posX);
-        this.posY = Math.floor(this.posY);
-        console.log(sprite);
-        console.log(sprite.getWidth());
-        console.log(sprite.getPosX());
+    }
+    shimmyLeft(sprite) {
+        while (this.posX + this.width > sprite.getPosX()) {
+            this.posX -= 1;
+        }
+        this.posX = Math.floor(this.posX);
     }
     grounded(sprite) {
-        while (this.posX + this.height > sprite.getPosX()) {
-            this.posY -= 1;
-        }
-    }
-    floating() {
-        this.onFloor = false;
     }
     render(canvas) {
         CanvasRenderer.drawStretchImg(canvas, this.costumes[this.costumeNum], this.posX, this.posY, this.width, this.height);

@@ -29,8 +29,6 @@ export default abstract class Level {
     public processInput(keyListener: KeyListener): void {
         if (keyListener.isKeyDown("ArrowLeft")) {
             this.player.moveLeft();
-            console.log(this.levelGeometry);
-            
             for (let i: number = 0; i < this.levelGeometry.length; i++) {
                 if (this.player.isColliding(this.levelGeometry[i])) {
                     this.player.shimmyRight(this.levelGeometry[i]);
@@ -39,6 +37,11 @@ export default abstract class Level {
         }
         if (keyListener.isKeyDown("ArrowRight")) {
             this.player.moveRight();
+            for (let i: number = 0; i < this.levelGeometry.length; i++) {
+                if (this.player.isColliding(this.levelGeometry[i])) {
+                    this.player.shimmyLeft(this.levelGeometry[i]);
+                }
+            }
         }
         // if (keyListener.keyPressed("ArrowUp")) {
         //     this.player.jump();
